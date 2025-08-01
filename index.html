@@ -1,19 +1,4 @@
-// Función para crear mensajes flotantes
-        function crearMensajeFlotante() {
-            const mensaje = document.createElement('div');
-            mensaje.className = `floating-message variant-${Math.floor(Math.random() * 4) + 1}`;
-            
-            // Seleccionar frase aleatoria
-            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
-            mensaje.textContent = fraseAleatoria;
-            
-            // Posición aleatoria adaptada para móviles
-            const maxWidth = window.innerWidth < 480 ? 160 : (window.innerWidth < 768 ? 200 : 250);
-            const x = Math.random() * (window.innerWidth - maxWidth);
-            const y = Math.random() * (window.innerHeight - 100);
-            
-            mensaje.style.left = Math.max(10, x) + 'px';
-            mensaje.style.top = Math.max(10, y) + <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -54,13 +39,66 @@
         /* Responsive para móviles */
         @media (max-width: 768px) {
             .greetings span {
-                font-size: 2.5rem;
-                margin: 0 5px;
+                font-size: 2.8rem;
+                margin: 0 4px;
             }
             
-            .description span {
-                font-size: 1.2rem;
-                padding: 0 20px;
+            .description {
+                margin: 30px 0;
+                padding: 0 15px;
+            }
+            
+            .description h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .description p {
+                font-size: 1rem !important;
+                line-height: 1.7 !important;
+                margin-bottom: 1rem;
+            }
+            
+            .button button {
+                font-size: 1.1rem;
+                padding: 15px 30px;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .greetings {
+                margin: 30px 0 15px 0;
+            }
+            
+            .greetings span {
+                font-size: 2.2rem;
+                margin: 0 2px;
+            }
+            
+            .description {
+                padding: 0 10px;
+                margin: 25px 0;
+            }
+            
+            .description h1 {
+                font-size: 1.4rem;
+                margin-bottom: 1.2rem;
+                line-height: 1.3;
+            }
+            
+            .description p {
+                font-size: 0.9rem !important;
+                line-height: 1.6 !important;
+                margin-bottom: 0.8rem;
+            }
+            
+            .button {
+                margin: 40px 0;
             }
             
             .button button {
@@ -69,20 +107,18 @@
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 360px) {
             .greetings span {
-                font-size: 2rem;
-                margin: 0 3px;
+                font-size: 1.8rem;
+                margin: 0 1px;
             }
             
-            .description span {
-                font-size: 1rem;
-                padding: 0 15px;
+            .description h1 {
+                font-size: 1.2rem;
             }
             
-            .button button {
-                font-size: 0.9rem;
-                padding: 10px 20px;
+            .description p {
+                font-size: 0.85rem !important;
             }
         }
 
@@ -106,13 +142,56 @@
         .description {
             text-align: center;
             margin: 40px 0;
+            padding: 0 20px;
         }
 
-        .description span {
-            font-size: 1.5rem;
+        .description h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+        }
+
+        .description p {
             color: #c8a2c8;
-            font-style: italic;
             text-shadow: 0 0 10px rgba(200, 162, 200, 0.3);
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .description h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .description p {
+                font-size: 1rem !important;
+                line-height: 1.7 !important;
+            }
+        }
+
+        @media (max-width: 480px) {            
+            .description h1 {
+                font-size: 1.4rem;
+                margin-bottom: 1.2rem;
+                line-height: 1.3;
+            }
+            
+            .description p {
+                font-size: 0.9rem !important;
+                line-height: 1.6 !important;
+                margin-bottom: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .description h1 {
+                font-size: 1.2rem;
+            }
+            
+            .description p {
+                font-size: 0.85rem !important;
+            }
         }
 
         .button {
@@ -166,19 +245,28 @@
         /* Responsive para mensajes flotantes en móvil */
         @media (max-width: 768px) {
             .floating-message {
-                max-width: 200px;
-                padding: 10px 15px;
-                font-size: 12px;
-                border-radius: 10px;
+                max-width: 180px;
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 8px;
             }
         }
 
         @media (max-width: 480px) {
             .floating-message {
-                max-width: 160px;
-                padding: 8px 12px;
-                font-size: 11px;
-                border-radius: 8px;
+                max-width: 140px;
+                padding: 6px 10px;
+                font-size: 10px;
+                border-radius: 6px;
+                border-width: 1px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .floating-message {
+                max-width: 120px;
+                padding: 5px 8px;
+                font-size: 9px;
             }
         }
 
@@ -271,7 +359,15 @@
         <span></span>
     </div>
     <div class="description">
-        <span>Cultivé unas flores para ti...</span>
+        <h1 style="color: #ff4d6d; font-size: 2.5rem; margin-bottom: 1rem;">💖 HOY 1 DE AGOSTO 💖</h1>
+        <p style="font-size: 1.3rem; line-height: 1.8; color: #c8a2c8; text-shadow: 0 0 10px rgba(200, 162, 200, 0.3);">
+            Hoy es un día especial para ti mi niña 🥰, <br>
+            muchas gracias por llegar y formar parte de mi vida 💫, <br>
+            mil gracias por estar junto a mí 💕.<br><br>
+            Tal vez estemos un poco lejos 🛫, <br>
+            pero no olvides que te quiero mucho ❤️!!!!
+        </p>
+        <p style="font-size: 2rem; margin-top: 1rem;">🥤❤️</p>
     </div>
     <div class="button">
         <a href="FLORES.html">
@@ -313,12 +409,13 @@
             const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
             mensaje.textContent = fraseAleatoria;
             
-            // Posición aleatoria
-            const x = Math.random() * (window.innerWidth - 250);
+            // Posición aleatoria adaptada para móviles
+            const maxWidth = window.innerWidth < 480 ? 160 : (window.innerWidth < 768 ? 200 : 250);
+            const x = Math.random() * (window.innerWidth - maxWidth);
             const y = Math.random() * (window.innerHeight - 100);
             
-            mensaje.style.left = x + 'px';
-            mensaje.style.top = y + 'px';
+            mensaje.style.left = Math.max(10, x) + 'px';
+            mensaje.style.top = Math.max(10, y) + 'px';
             
             // Delay aleatorio para la animación
             mensaje.style.animationDelay = Math.random() * 2 + 's';
