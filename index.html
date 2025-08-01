@@ -1,4 +1,19 @@
-<!DOCTYPE html>
+// Función para crear mensajes flotantes
+        function crearMensajeFlotante() {
+            const mensaje = document.createElement('div');
+            mensaje.className = `floating-message variant-${Math.floor(Math.random() * 4) + 1}`;
+            
+            // Seleccionar frase aleatoria
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            mensaje.textContent = fraseAleatoria;
+            
+            // Posición aleatoria adaptada para móviles
+            const maxWidth = window.innerWidth < 480 ? 160 : (window.innerWidth < 768 ? 200 : 250);
+            const x = Math.random() * (window.innerWidth - maxWidth);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            mensaje.style.left = Math.max(10, x) + 'px';
+            mensaje.style.top = Math.max(10, y) + <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -34,6 +49,41 @@
             text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
             margin: 0 10px;
             animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .greetings span {
+                font-size: 2.5rem;
+                margin: 0 5px;
+            }
+            
+            .description span {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+            
+            .button button {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .greetings span {
+                font-size: 2rem;
+                margin: 0 3px;
+            }
+            
+            .description span {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            
+            .button button {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
         }
 
         .greetings:first-child span:nth-child(1) { animation-delay: 0s; }
@@ -111,6 +161,25 @@
             transform: scale(0.8);
             animation: floatAndFade 4s ease-in-out infinite;
             pointer-events: none;
+        }
+
+        /* Responsive para mensajes flotantes en móvil */
+        @media (max-width: 768px) {
+            .floating-message {
+                max-width: 200px;
+                padding: 10px 15px;
+                font-size: 12px;
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-message {
+                max-width: 160px;
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 8px;
+            }
         }
 
         @keyframes floatAndFade {
