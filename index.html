@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="flowers.png" type="image/x-icon">
+    <title>FLORES</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .greetings {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0 20px 0;
+        }
+
+        .greetings span {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff6b9d;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            margin: 0 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .greetings:first-child span:nth-child(1) { animation-delay: 0s; }
+        .greetings:first-child span:nth-child(2) { animation-delay: 0.1s; }
+        .greetings:first-child span:nth-child(3) { animation-delay: 0.2s; }
+        .greetings:first-child span:nth-child(4) { animation-delay: 0.3s; }
+        .greetings:first-child span:nth-child(5) { animation-delay: 0.4s; }
+        .greetings:first-child span:nth-child(6) { animation-delay: 0.5s; }
+        .greetings:first-child span:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 40px rgba(255, 107, 157, 0.6);
+            }
+        }
+
+        .description {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .description span {
+            font-size: 1.5rem;
+            color: #c8a2c8;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(200, 162, 200, 0.3);
+        }
+
+        .button {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .button button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .button button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.5);
+        }
+
+        .button a {
+            text-decoration: none;
+        }
+
+        /* Mensajes flotantes */
+        .floating-message {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff6b9d;
+            border-radius: 15px;
+            padding: 15px 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            max-width: 250px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: floatAndFade 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatAndFade {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            10% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            90% {
+                opacity: 1;
+                transform: scale(1) translateY(-10px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.8) translateY(-30px);
+            }
+        }
+
+        .floating-message.variant-1 {
+            border-color: #ff6b9d;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .floating-message.variant-2 {
+            border-color: #c8a2c8;
+            box-shadow: 0 10px 30px rgba(200, 162, 200, 0.3);
+        }
+
+        .floating-message.variant-3 {
+            border-color: #74b9ff;
+            box-shadow: 0 10px 30px rgba(116, 185, 255, 0.3);
+        }
+
+        .floating-message.variant-4 {
+            border-color: #a29bfe;
+            box-shadow: 0 10px 30px rgba(162, 155, 254, 0.3);
+        }
+
+        /* Partículas de fondo */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 107, 157, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="greetings">
+        <span>Y</span>
+        <span>O</span>
+        <span>S</span>
+        <span>E</span>
+        <span>L</span>
+        <span>Y</span>
+        <span>N</span>
+    </div>
+    <div class="greetings">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="description">
+        <span>Cultivé unas flores para ti...</span>
+    </div>
+    <div class="button">
+        <a href="FLORES.html">
+            <button>VER FLORES</button>
+        </a>
+    </div>
+
+    <script>
+        // Frases bonitas para los mensajes flotantes
+        const frases = [
+            "Eres mi jardín secreto 🌸",
+            "Cada día contigo es primavera",
+            "Tu sonrisa ilumina mis días ✨",
+            "Eres la flor más bella de mi jardín",
+            "Contigo el mundo es más colorido 🌈",
+            "Tu amor es mi inspiración diaria",
+            "Eres mi razón de ser feliz 💕",
+            "Cada momento contigo es mágico",
+            "Tu corazón es puro y hermoso",
+            "Eres mi tesoro más preciado 💎",
+            "Contigo todo tiene sentido",
+            "Eres mi luz en la oscuridad ⭐",
+            "Tu amor es mi hogar",
+            "Eres perfecta tal como eres",
+            "Juntos somos invencibles 💪",
+            "Tu felicidad es mi prioridad",
+            "Eres mi complemento perfecto",
+            "Contigo quiero envejecer 👫",
+            "Eres mi sueño hecho realidad",
+            "Tu amor me hace mejor persona"
+        ];
+
+        // Función para crear mensajes flotantes
+        function crearMensajeFlotante() {
+            const mensaje = document.createElement('div');
+            mensaje.className = `floating-message variant-${Math.floor(Math.random() * 4) + 1}`;
+            
+            // Seleccionar frase aleatoria
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            mensaje.textContent = fraseAleatoria;
+            
+            // Posición aleatoria
+            const x = Math.random() * (window.innerWidth - 250);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            mensaje.style.left = x + 'px';
+            mensaje.style.top = y + 'px';
+            
+            // Delay aleatorio para la animación
+            mensaje.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.body.appendChild(mensaje);
+            
+            // Remover el mensaje después de la animación
+            setTimeout(() => {
+                if (mensaje.parentNode) {
+                    mensaje.parentNode.removeChild(mensaje);
+                }
+            }, 4000);
+        }
+
+        // Función para crear partículas de fondo
+        function crearParticula() {
+            const particula = document.createElement('div');
+            particula.className = 'particle';
+            
+            // Posición aleatoria en X
+            particula.style.left = Math.random() * window.innerWidth + 'px';
+            
+            // Delay aleatorio
+            particula.style.animationDelay = Math.random() * 15 + 's';
+            
+            // Color aleatorio
+            const colores = [
+                'rgba(255, 107, 157, 0.6)',
+                'rgba(200, 162, 200, 0.6)',
+                'rgba(116, 185, 255, 0.6)',
+                'rgba(162, 155, 254, 0.6)'
+            ];
+            particula.style.background = colores[Math.floor(Math.random() * colores.length)];
+            
+            document.body.appendChild(particula);
+            
+            // Remover la partícula después de la animación
+            setTimeout(() => {
+                if (particula.parentNode) {
+                    particula.parentNode.removeChild(particula);
+                }
+            }, 8000);
+        }
+
+        // Crear mensajes flotantes cada 1-2 segundos
+        function iniciarMensajes() {
+            crearMensajeFlotante();
+            setTimeout(iniciarMensajes, Math.random() * 1000 + 1000);
+        }
+
+        // Crear partículas cada 1-2 segundos
+        function iniciarParticulas() {
+            crearParticula();
+            setTimeout(iniciarParticulas, Math.random() * 1000 + 1000);
+        }
+
+        // Iniciar las animaciones cuando la página carga
+        window.addEventListener('load', () => {
+            // Crear algunos mensajes iniciales
+            setTimeout(iniciarMensajes, 500);
+            
+            // Crear algunas partículas iniciales
+            setTimeout(iniciarParticulas, 200);
+            
+            // Crear mensajes adicionales inmediatamente
+            setTimeout(() => crearMensajeFlotante(), 100);
+            setTimeout(() => crearMensajeFlotante(), 800);
+            setTimeout(() => crearMensajeFlotante(), 1500);
+        });
+
+        // Crear mensajes adicionales al hacer clic
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+                crearMensajeFlotante();
+            }
+        });
+    </script>
+</body>
+</html>
